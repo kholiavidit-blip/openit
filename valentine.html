@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine?</title>
+  <style>
+    body{
+      margin:0;
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: linear-gradient(135deg, #ffd6e7, #ffe9a6);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      overflow:hidden;
+    }
+
+    .card{
+      background: rgba(255,255,255,0.85);
+      padding: 28px 22px;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      text-align:center;
+      width: min(420px, 90vw);
+      position: relative;
+    }
+
+    h1{ margin: 0 0 18px; font-size: 26px; }
+    p{ margin: 0 0 18px; opacity: 0.85; }
+
+    .btns{
+      display:flex;
+      gap:14px;
+      justify-content:center;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    button{
+      border:0;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 16px;
+      cursor:pointer;
+      transition: transform 0.12s ease;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #yes{
+      background:#22c55e;
+      color:white;
+    }
+    #yes:active{ transform: scale(0.98); }
+
+    /* "No" is positioned absolutely so we can move it anywhere */
+    #no{
+      background:#ef4444;
+      color:white;
+      position: fixed; /* move within the viewport */
+      left: 50%;
+      top: 65%;
+      transform: translate(-50%, -50%);
+    }
+
+    .msg{
+      margin-top: 16px;
+      font-weight: 700;
+      font-size: 18px;
+      display:none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Will you be my Valentine? 💖</h1>
+    <p>Choose wisely 😈</p>
+
+    <div class="btns">
+      <button id="yes">Yes 😍</button>
+      <!-- "No" is outside normal flow; still appears near buttons -->
+      <button id="no">No 😤</button>
+    </div>
+
+    <div class="msg" id="msg">Yayyy! 💘🥳</div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const msg = document.getElementById("msg");
+
+    function moveNoButton() {
+      const padding = 16;
+
+      // Button size
+      const rect = noBtn.getBoundingClientRect();
+      const btnW = rect.width;
+      const btnH = rect.height;
+
+      // Viewport bounds
+      const maxX = window.innerWidth - btnW - padding;
+      const maxY = window.innerHeight - btnH - padding;
+
+      // Random position
+      const x = Math.max(padding, Math.floor(Math.random() * maxX));
+      const y = Math.max(padding, Math.floor(Math.random() * maxY));
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+      noBtn.style.transform = "translate(0,0)";
+    }
+
+    // Desktop: run away on hover
+    noBtn.addEventListener("mouseenter", moveNoButton);
+
+    // Mobile: run away on touch/near tap
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault(); // stops click from happening
+      moveNoButton();
+    }, { passive: false });
+
+    // If someone somehow clicks No, still move away
+    noBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    yesBtn.addEventListener("click", () => {
+      msg.style.display = "block";
+      yesBtn.textContent = "Yesss 💖";
+      // optional: disable buttons after yes
+      noBtn.style.display = "none";
+    });
+
+    // Set an initial position for "No"
+    window.addEventListener("load", () => {
+      // place it near the card area initially
+      const cx = (window.innerWidth / 2) + 60;
+      const cy = (window.innerHeight / 2) + 70;
+      noBtn.style.left = cx + "px";
+      noBtn.style.top  = cy + "px";
+      noBtn.style.transform = "translate(-50%, -50%)";
+    });
+  </script>
+</body>
+</html>
